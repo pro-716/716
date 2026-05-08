@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>716 Sentinel | Red Team Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+</head>
+<body>
+    <canvas id="matrix-canvas"></canvas>
+    <div id="toast-box"></div>
+
+    <!-- ===== شاشة الدخول ===== -->
+    <section id="page-auth" class="page active">
+        <div class="auth-card">
+            <div class="scanner-line"></div>
+            <div class="auth-glow"></div>
+            <span class="iconify auth-icon" data-icon="mdi:skull-scan"></span>
+            <h1 class="auth-title">716 <span class="neon">SENTINEL</span></h1>
+            <p class="auth-sub">نظام التحليل الاستراتيجي للاختراق</p>
+            <div class="auth-input-wrap">
+                <span class="iconify auth-input-icon" data-icon="lucide:key-round"></span>
+                <input type="password" id="pass-input" placeholder="PASSCODE" autocomplete="off">
+            </div>
+            <button onclick="App.verify()" class="btn-auth">الولوج للنظام</button>
+            <p class="auth-hint">تلميح: سنة حرب الاستنزاف</p>
+        </div>
+    </section>
+
+    <!-- ===== لوحة التحكم ===== -->
+    <section id="page-scanner" class="page">
+        <div class="dashboard">
+            <!-- الشريط الجانبي -->
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-logo">716 <span class="neon-dim">RED</span></div>
+                <nav class="sidebar-nav">
+                    <div class="nav-item active" onclick="App.showSection('input')">
+                        <span class="iconify" data-icon="lucide:crosshair"></span>
+                        <span>فحص وتحليل</span>
+                    </div>
+                    <div class="nav-item" onclick="App.showSection('cve')">
+                        <span class="iconify" data-icon="lucide:database-search"></span>
+                        <span>سجلات CVE</span>
+                    </div>
+                </nav>
+                <div class="sidebar-footer">
+                    <div class="sys-info">
+                        <span class="sys-dot"></span>
+                        <span>المحرك: v6.0</span>
+                    </div>
+                    <div class="sys-info">
+                        <span class="sys-dot"></span>
+                        <span>القواعد: 18+</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- زر القائمة للموبايل -->
+            <button class="mobile-menu-btn" onclick="App.toggleSidebar()">
+                <span class="iconify" data-icon="lucide:menu"></span>
+            </button>
+
+            <!-- المحتوى الرئيسي -->
+            <main class="content">
+
+                <!-- === قسم الإدخال === -->
+                <div id="input-section">
+                    <header class="main-header">
+                        <div>
+                            <h2>محرك الاستغلال الذكي <span id="ver-badge">v6.0 RedTeam</span></h2>
+                            <p class="header-desc">أدخل الكود البرمجي لتحليله أمنياً واستخراج طرق الاستغلال</p>
+                        </div>
+                        <div class="system-status">
+                            <span class="status-dot"></span>
+                            <span>جاهز للتحليل العنيف</span>
+                        </div>
+                    </header>
+
+                    <!-- شريط الأدوات -->
+                    <div class="toolbar">
+                        <div class="toolbar-right">
+                            <span class="iconify neon" data-icon="lucide:code-2"></span>
+                            <span class="toolbar-label">محرر الكود</span>
+                        </div>
+                        <div class="toolbar-left">
+                            <button onclick="App.loadSample()" class="tool-btn">
+                                <span class="iconify" data-icon="lucide:flask-conical"></span>
+                                <span class="hide-sm">كود تجريبي</span>
+                            </button>
+                            <button onclick="App.clearCode()" class="tool-btn tool-btn-danger">
+                                <span class="iconify" data-icon="lucide:trash-2"></span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- محرر الكود -->
+                    <div class="editor-container">
+                        <div class="editor-header">
+                            <div class="editor-dots">
+                                <span class="dot dot-red"></span>
+                                <span class="dot dot-yellow"></span>
+                                <span class="dot dot-green"></span>
+                            </div>
+                            <span id="file-label" class="editor-filename">source-code</span>
+                            <span id="line-count" class="editor-lines">0 سطر</span>
+                        </div>
+                        <textarea id="code-input" spellcheck="false" placeholder="// الصق الكود البرمجي هنا...
+// يدعم: PHP, JavaScript, Python, Java, C#, Go, Ruby, SQL, Rust
+//
+// 💡 انقر 'كود تجريبي' لتحميل كود مليان ثغرات"></textarea>
+                    </div>
+
+                    <!-- زر الفحص -->
+                    <button onclick="App.startDeepAnalysis()" class="btn-scan-large">
+                        <span class="iconify" data-icon="lucide:scan-search"></span>
+                        تحليل الثغرات وطرق الاستغلال
+                    </button>
+                </div>
+
+                <!-- === قسم الأنيماشن === -->
+                <div id="training-section" class="hidden">
+                    <div class="ai-brain-container">
+                        <div class="pulse-ring"></div>
+                        <div class="pulse-ring delay-1"></div>
+                        <div class="pulse-ring delay-2"></div>
+                        <div class="brain-center">
+                            <span class="iconify" data-icon="lucide:brain"></span>
+                        </div>
+                        <h2 id="status-text" class="scan-title-text">جاري استخراج Payload Vectors...</h2>
+                        <div class="progress-wrapper">
+                            <div id="progress-fill" class="progress-bar"></div>
+                        </div>
+                        <div class="progress-meta">
+                            <span id="scan-percent">0%</span>
+                            <span id="scan-phase">التهيئة</span>
+                        </div>
+                        <div id="console-logs" class="console-output"></div>
+                    </div>
+                </div>
+
+                <!-- === قسم النتائج === -->
+                <div id="results-section" class="hidden">
+                    <!-- ملخص -->
+                    <div id="summary-header" class="summary-grid"></div>
+
+                    <!-- التبويبات -->
+                    <div class="tabs-bar">
+                        <button class="tab-btn active" data-tab="vulns" onclick="App.switchTab('vulns')">
+                            <span class="iconify" data-icon="lucide:shield-alert"></span>
+                            الثغرات
+                            <span id="vuln-badge" class="tab-badge"></span>
+                        </button>
+                        <button class="tab-btn" data-tab="codeview" onclick="App.switchTab('codeview')">
+                            <span class="iconify" data-icon="lucide:file-code"></span>
+                            عرض الكود
+                        </button>
+                        <button class="tab-btn" data-tab="details" onclick="App.switchTab('details')">
+                            <span class="iconify" data-icon="lucide:list"></span>
+                            التفاصيل الكاملة
+                        </button>
+                    </div>
+
+                    <!-- تبويب: الثغرات -->
+                    <div id="tab-vulns" class="tab-panel active"></div>
+
+                    <!-- تبويب: عرض الكود -->
+                    <div id="tab-codeview" class="tab-panel">
+                        <div class="code-viewer">
+                            <div class="editor-header">
+                                <div class="editor-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+                                <span class="editor-filename">الثغرات مُعلَّمة بالأحمر</span>
+                            </div>
+                            <div class="code-scroll">
+                                <pre id="code-display" class="code-pre"></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- تبويب: التفاصيل -->
+                    <div id="tab-details" class="tab-panel"></div>
+
+                    <!-- أزرار الإجراءات -->
+                    <div class="action-buttons">
+                        <button onclick="App.downloadReport()" class="btn-secondary">
+                            <span class="iconify" data-icon="lucide:download"></span>
+                            تصدير تقرير الاختراق
+                        </button>
+                        <button onclick="App.resetScanner()" class="btn-main">
+                            <span class="iconify" data-icon="lucide:rotate-ccw"></span>
+                            تحليل كود آخر
+                        </button>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </section>
+
+    <script src="engine.js"></script>
+</body>
+</html>
